@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Grammatiktest</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#b9c6da;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:#f4f4f4;
+padding:30px;
+border-radius:15px;
+margin-bottom:25px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.title{
+font-size:40px;
+font-weight:bold;
+color:#274a8a;
+}
+
+.subtitle{
+color:#6c7a92;
+margin-top:10px;
+}
+
+.exercise-header{
+display:flex;
+justify-content:space-between;
+cursor:pointer;
+align-items:center;
+}
+
+.exercise-title{
+font-size:26px;
+color:#274a8a;
+font-weight:bold;
+}
+
+.exercise-desc{
+color:#6c7a92;
+margin-top:5px;
+}
+
+.arrow{
+font-size:24px;
+}
+
+.exercise-content{
+display:none;
+margin-top:20px;
+}
+
+.question{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:12px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.options button{
+margin:6px;
+padding:8px 16px;
+border:none;
+border-radius:8px;
+background:#2e6df6;
+color:white;
+cursor:pointer;
+font-weight:bold;
+box-shadow:0 4px 0 #1c4bc7;
+}
+
+.options button:active{
+transform:translateY(4px);
+box-shadow:0 0 0 #1c4bc7;
+}
+
+.correct{
+background:#39b54a !important;
+}
+
+.wrong{
+background:#d83a3a !important;
+}
+
+input{
+padding:8px;
+margin-top:8px;
+width:350px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+input.correct{
+background:#c8f7c5;
+}
+
+input.wrong{
+background:#f7c5c5;
+}
+
+.answer{
+font-size:14px;
+margin-top:6px;
+}
+
+.check-btn{
+margin-top:20px;
+padding:10px 18px;
+border:none;
+border-radius:8px;
+background:#2e6df6;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+<div class="title">Grammatiktest</div>
+<div class="subtitle">Wähle eine Übung aus:</div>
+</div>
+
+<!-- Aufgabe 1 -->
+
+<div class="card">
+
+<div class="exercise-header" onclick="toggle(1)">
+<div>
+<div class="exercise-title">Aufgabe 1: Modalverben im Präsens</div>
+<div class="exercise-desc">
+<b>Anweisung:</b> Ergänzen Sie die Lücken mit dem richtigen Modalverb im Präsens.
+Wählen Sie die richtige Antwort aus drei Optionen.
+</div>
+</div>
+<div class="arrow" id="arrow1">▼</div>
+</div>
+
+<div class="exercise-content" id="content1">
+<div id="quiz1"></div>
+</div>
+
+</div>
+
+<!-- Aufgabe 2 -->
+
+<div class="card">
+
+<div class="exercise-header" onclick="toggle(2)">
+<div>
+<div class="exercise-title">Aufgabe 2: Modalverben im Präteritum</div>
+<div class="exercise-desc">
+<b>Anweisung:</b> Schreiben Sie den ganzen Satz im Präteritum mit dem richtigen Modalverb.
+</div>
+</div>
+<div class="arrow" id="arrow2">▼</div>
+</div>
+
+<div class="exercise-content" id="content2">
+
+<div id="quiz2"></div>
+
+<button class="check-btn" onclick="checkText()">Antworten prüfen</button>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+function toggle(n){
+
+let content=document.getElementById("content"+n);
+let arrow=document.getElementById("arrow"+n);
+
+if(content.style.display==="block"){
+content.style.display="none";
+arrow.innerHTML="▼";
+}else{
+content.style.display="block";
+arrow.innerHTML="▲";
+}
+
+}
+
+
+/* Aufgabe 1 */
+
+let q1data=[
+["Ich ___ heute arbeiten.","muss",["kann","muss","will"]],
+["Wir ___ Deutsch lernen.","müssen",["dürfen","müssen","wollen"]],
+["Du ___ hier nicht rauchen.","darfst",["darfst","willst","kannst"]],
+["Er ___ gut schwimmen.","kann",["kann","muss","will"]],
+["Ihr ___ jetzt gehen.","müsst",["müsst","könnt","wollt"]],
+["Sie ___ heute nicht kommen.","kann",["kann","will","darf"]],
+["Wir ___ morgen früh aufstehen.","müssen",["dürfen","müssen","können"]],
+["Ich ___ ein Eis essen.","will",["will","muss","kann"]],
+["Du ___ das Fenster öffnen.","kannst",["kannst","musst","willst"]],
+["Kinder ___ viel schlafen.","müssen",["dürfen","müssen","können"]]
+];
+
+let quiz1=document.getElementById("quiz1");
+
+q1data.forEach((q,i)=>{
+
+let div=document.createElement("div");
+div.className="question";
+
+let html=(i+1)+". "+q[0]+"<div class='options'>";
+
+q[2].forEach(opt=>{
+html+=`<button onclick="check(this,'${q[1]}')">${opt}</button>`;
+});
+
+html+="</div><div class='answer'></div>";
+
+div.innerHTML=html;
+
+quiz1.appendChild(div);
+
+});
+
+
+function check(btn,correct){
+
+let parent=btn.parentElement;
+let answerBox=parent.nextElementSibling;
+
+if(btn.innerText===correct){
+
+btn.classList.add("correct");
+answerBox.innerHTML="✔ Richtig";
+
+}else{
+
+btn.classList.add("wrong");
+answerBox.innerHTML="❌ Richtig: "+correct;
+
+}
+
+}
+
+
+
+/* Aufgabe 2 */
+
+let q2data=[
+["Ich kann Deutsch sprechen.","Ich konnte Deutsch sprechen."],
+["Wir müssen arbeiten.","Wir mussten arbeiten."],
+["Er will gehen.","Er wollte gehen."],
+["Du darfst bleiben.","Du durftest bleiben."],
+["Ich soll helfen.","Ich sollte helfen."],
+["Wir können kommen.","Wir konnten kommen."],
+["Sie wollen lernen.","Sie wollten lernen."],
+["Ihr müsst warten.","Ihr musstet warten."],
+["Er darf fahren.","Er durfte fahren."],
+["Ich soll arbeiten.","Ich sollte arbeiten."]
+];
+
+let quiz2=document.getElementById("quiz2");
+
+q2data.forEach((q,i)=>{
+
+let div=document.createElement("div");
+div.className="question";
+
+div.innerHTML=
+(i+1)+". "+q[0]+"<br>"+
+"<input id='t"+i+"' placeholder='Schreiben Sie den ganzen Satz...'>"+
+"<div class='answer' id='ans"+i+"'></div>";
+
+quiz2.appendChild(div);
+
+});
+
+
+function checkText(){
+
+q2data.forEach((q,i)=>{
+
+let input=document.getElementById("t"+i);
+let ans=document.getElementById("ans"+i);
+
+let student=input.value.trim().toLowerCase();
+let correct=q[1].toLowerCase();
+
+if(student===correct){
+
+input.classList.add("correct");
+ans.innerHTML="✔ Richtig";
+
+}else{
+
+input.classList.add("wrong");
+ans.innerHTML="❌ Richtig: "+q[1];
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
